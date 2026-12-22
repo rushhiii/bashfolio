@@ -142,11 +142,15 @@ test("open finds projects and profiles by name", async () => {
   assert.match(out[0].text, /isn(&#39;|')t linked yet/);
   assert.ok(!out.some((o) => o.kind === "open"));
   out.length = 0;
-  await run("linkedin");
+  await run("youtube");
   assert.match(out[0].text, /isn(&#39;|')t linked yet/);
   out.length = 0;
+  await run("open linkedin");
+  assert.equal(out.find((o) => o.kind === "open").text, "https://www.linkedin.com/in/rushhiii/");
+  out.length = 0;
   await run("socials");
-  assert.doesNotMatch(out.map((o) => o.text ?? "").join(" "), /LinkedIn|YouTube/);
+  assert.doesNotMatch(out.map((o) => o.text ?? "").join(" "), /YouTube|Twitter/);
+  assert.match(out.map((o) => o.text ?? "").join(" "), /LinkedIn/);
   out.length = 0;
   await run("open nope");
   assert.equal(out[0].kind, "error");

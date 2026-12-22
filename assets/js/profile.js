@@ -23,7 +23,7 @@ export const PROFILE = {
   socials: [
     { id: "github", label: "GitHub", handle: "github/rushhiii", url: "https://github.com/rushhiii/" },
     { id: "instagram", label: "Instagram", handle: "instagram/@the.tirth12", url: "https://www.instagram.com/the.tirth12" },
-    { id: "linkedin", label: "LinkedIn", handle: "", url: "" },
+    { id: "linkedin", label: "LinkedIn", handle: "linkedin/in/rushhiii", url: "https://www.linkedin.com/in/rushhiii/" },
     { id: "youtube", label: "YouTube", handle: "", url: "" },
     { id: "twitter", label: "X (Twitter)", handle: "", url: "", aliases: ["x"] },
   ],

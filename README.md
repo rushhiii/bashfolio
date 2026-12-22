@@ -7,23 +7,20 @@
 </p>
 
 <p align="center">
-  <a href="https://rushi-bashfolio.netlify.app"><img src="https://img.shields.io/badge/Live_site-rushi--bashfolio.netlify.app-50fa7b?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=1e2030" alt="Live site"></a>
-  <a href="https://app.netlify.com/projects/rushii-portfolio/deploys"><img src="https://img.shields.io/netlify/365f64ea-82f2-476a-8b3b-0b2067105c22?style=for-the-badge&logo=netlify&logoColor=white&labelColor=1e2030" alt="Netlify deploy status"></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-e34f26?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572b6?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-ES_modules-f7df1e?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript ES modules">
-  <img src="https://img.shields.io/badge/runtime_dependencies-0-2ea043?style=flat-square" alt="Zero runtime dependencies">
-  <img src="https://img.shields.io/badge/build_step-none-2ea043?style=flat-square" alt="No build step">
-  <img src="https://img.shields.io/badge/tests-node:test-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Tests with node:test">
-  <img src="https://img.shields.io/badge/browser_checks-Playwright-2ead33?style=flat-square" alt="Browser checks with Playwright">
+  <a href="https://rushi-bashfolio.netlify.app"><img src="https://img.shields.io/badge/live-rushi--bashfolio.netlify.app-2f7a4f?style=for-the-badge&amp;labelColor=1e2030&amp;logo=gnubash&amp;logoColor=50fa7b" alt="Live site: rushi-bashfolio.netlify.app"></a>
+  <a href="https://app.netlify.com/projects/rushii-portfolio/deploys"><img src="https://img.shields.io/netlify/365f64ea-82f2-476a-8b3b-0b2067105c22?style=for-the-badge&amp;labelColor=1e2030&amp;label=deploy&amp;logo=netlify&amp;logoColor=00c7b7&amp;color=2a2e45" alt="Netlify deploy status"></a>
   <br>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/rushhiii/bashfolio?style=flat-square&color=555" alt="MIT license"></a>
-  <img src="https://img.shields.io/github/last-commit/rushhiii/bashfolio?style=flat-square&color=555" alt="Last commit">
-  <img src="https://img.shields.io/github/repo-size/rushhiii/bashfolio?style=flat-square&color=555" alt="Repository size">
-  <a href="https://github.com/rushhiii/bashfolio/stargazers"><img src="https://img.shields.io/github/stars/rushhiii/bashfolio?style=flat-square&color=555" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/HTML5-2a2e45?style=for-the-badge&amp;logo=html5&amp;logoColor=e34f26" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS-2a2e45?style=for-the-badge&amp;logo=css&amp;logoColor=1572b6" alt="CSS">
+  <img src="https://img.shields.io/badge/JavaScript-ES_modules-2a2e45?style=for-the-badge&amp;labelColor=1e2030&amp;logo=javascript&amp;logoColor=f7df1e" alt="JavaScript ES modules">
+  <img src="https://img.shields.io/badge/dependencies-0-2a2e45?style=for-the-badge&amp;labelColor=1e2030" alt="Zero runtime dependencies">
+  <img src="https://img.shields.io/badge/build_step-none-2a2e45?style=for-the-badge&amp;labelColor=1e2030" alt="No build step">
+  <br>
+  <img src="https://img.shields.io/badge/tests-node:test-2a2e45?style=for-the-badge&amp;labelColor=1e2030&amp;logo=nodedotjs&amp;logoColor=5fa04e" alt="Tests with node:test">
+  <img src="https://img.shields.io/badge/browser_checks-Playwright-2a2e45?style=for-the-badge&amp;labelColor=1e2030" alt="Browser checks with Playwright">
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/rushhiii/bashfolio?style=for-the-badge&amp;labelColor=1e2030&amp;logo=opensourceinitiative&amp;logoColor=3da639&amp;color=2a2e45" alt="MIT license"></a>
+  <a href="https://github.com/rushhiii/bashfolio/commits/main"><img src="https://img.shields.io/github/last-commit/rushhiii/bashfolio?style=for-the-badge&amp;labelColor=1e2030&amp;logo=git&amp;logoColor=f05032&amp;color=2a2e45" alt="Last commit"></a>
+  <a href="https://github.com/rushhiii/bashfolio/stargazers"><img src="https://img.shields.io/github/stars/rushhiii/bashfolio?style=for-the-badge&amp;labelColor=1e2030&amp;logo=github&amp;logoColor=white&amp;color=2a2e45" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -236,5 +233,6 @@ Issues and pull requests are welcome: new themes, art, commands or fixes. Please
 
 - Email: [rushiofficial1205@gmail.com](mailto:rushiofficial1205@gmail.com)
 - GitHub: [@rushhiii](https://github.com/rushhiii)
+- LinkedIn: [in/rushhiii](https://www.linkedin.com/in/rushhiii/)
 - Instagram: [@the.tirth12](https://www.instagram.com/the.tirth12)
 - My other portfolio: [rushhiii/portfolio](https://github.com/rushhiii/portfolio)
