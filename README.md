@@ -1,4 +1,4 @@
-[![Bashfolio banner](https://raw.githubusercontent.com/rushhiii/bashfolio/refs/heads/main/assets/repo_banner_1.png)](https://rushi-bashfolio.netlify.app)
+<!-- [![Bashfolio banner](https://raw.githubusercontent.com/rushhiii/bashfolio/refs/heads/main/assets/repo_banner_1.png)](https://rushi-bashfolio.netlify.app) -->
 
 <h1 align="center">Bashfolio</h1>
 
@@ -37,8 +37,10 @@
 
 ## Contents
 
+- [Contents](#contents)
 - [Overview](#overview)
 - [Commands](#commands)
+  - [Keyboard](#keyboard)
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [Run it locally](#run-it-locally)
