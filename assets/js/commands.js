@@ -77,17 +77,20 @@ function printArtIndex(io, group = null) {
 /** The first version's welcome: the name, then the system block in rules. */
 function banner(io, sh) {
   const env = sh.env();
-  const width = Math.max(...BANNER.map((l) => l.trimEnd().length));
+  const system = `System Information: Kernel: ${env.browser}; Uptime: ${env.days} day; ${env.hours} hour; Shell: Bash 5.0`;
+  const rights = "WSL2 system v.19.04.2005 * All rights reserved!";
+  // The rules and the © span the widest line, so the text always sits inside them.
+  const width = Math.max(...BANNER.map((l) => l.trimEnd().length), system.length, rights.length);
   const rule = "=".repeat(width);
   const plain = (text) => `\u0001${text}\u0002`;
   io.art(
     [
       ...BANNER,
-      plain(`© ${new Date().getFullYear()}`.padStart(width - 1)),
+      plain(`© ${new Date().getFullYear()}`.padStart(width)),
       plain(rule),
-      plain(`System Information: Kernel: ${env.browser}; Uptime: ${env.days} day; ${env.hours} hour; Shell: Bash 5.0`),
+      plain(system),
       plain(rule),
-      plain("WSL2 system v.19.04.2005 * All rights reserved!"),
+      plain(rights),
       plain(rule),
     ],
     { label: "Rushi Patel", cls: "banner" },
