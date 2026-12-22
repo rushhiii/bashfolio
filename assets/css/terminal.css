@@ -1,0 +1,830 @@
+/* Bashfolio. One stylesheet: fonts, theme tokens, then the terminal.
+   Each theme sets the same tokens on [data-theme]; [data-swatch] reuses
+   them so a swatch shows its own theme's colours inside any other. */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-2.304.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------ themes */
+
+[data-theme="aurora"], [data-swatch="aurora"] {
+  --bg: #0b0c10;
+  --bg-2: #232946;
+  --text: #d0e7f9;
+  --hl: #ffffff;
+  --prompt: #9fffb3;
+  --out: #9fffb3;
+  --accent: #bd93f9;
+  --link: #8be9fd;
+  --dir: #8be9fd;
+  --error: #f38ba8;
+  --caret: #e0e7ef;
+  --sel-bg: #bd93f9;
+  --sel-fg: #0b0c10;
+  --art-a: #bd93f9;
+  --art-b: #9fffb3;
+  --glow-cmd: 0 0 5px #bd93f988;
+  --glow-dir: 0 0 5px #8be9fd;
+  --glow-art: 0 2px 12px #23294688;
+  color-scheme: dark;
+}
+
+[data-theme="original"], [data-swatch="original"] {
+  --bg: #1c213f;
+  --bg-2: #1c213f;
+  --text: #c4c7d9;
+  --hl: #ffffff;
+  --prompt: #ee9c66;
+  --out: #ee9c66;
+  --accent: #61bfde;
+  --link: #c49bba;
+  --dir: #61bfde;
+  --error: #e3a588;
+  --caret: #ffffff;
+  --sel-bg: #f9b178;
+  --sel-fg: #2d3250;
+  --art-a: #61bfde;
+  --art-b: #61bfde;
+  --glow-cmd: 0 0 5px #61bfde;
+  --glow-dir: 0 0 5px #61bfde;
+  color-scheme: dark;
+}
+
+[data-theme="espresso"], [data-swatch="espresso"] {
+  --bg: #1e1e1e;
+  --bg-2: #1e1e1e;
+  --text: #f8f8f2;
+  --hl: #ffffff;
+  --prompt: #ff7f50;
+  --out: #ff7f50;
+  --accent: #89b4fa;
+  --link: #89b4fa;
+  --dir: #d6d6d6;
+  --error: #ff8a80;
+  --caret: #f8f8f2;
+  --sel-bg: #ff7f50;
+  --sel-fg: #1e1e1e;
+  --art-a: #f8f8f2;
+  --art-b: #ff7f50;
+  --glow-cmd: 0 0 4px #89b4fa55;
+  --glow-dir: 0 0 3px #d6d6d6;
+  --glow-art: 0 2px 12px #4a4a4a88;
+  color-scheme: dark;
+}
+
+[data-theme="matrix"], [data-swatch="matrix"] {
+  --bg: #000000;
+  --bg-2: #000000;
+  --text: #00ff00;
+  --hl: #ccffcc;
+  --prompt: #adff2f;
+  --out: #adff2f;
+  --accent: #ccff00;
+  --link: #ccff00;
+  --dir: #66ff66;
+  --error: #ff4d4d;
+  --caret: #00ff00;
+  --sel-bg: #53ff43;
+  --sel-fg: #000000;
+  --art-a: #00ff00;
+  --art-b: #00ff00;
+  --glow-cmd: 0 0 6px #ccff00;
+  --glow-dir: 0 0 5px #66ff66;
+  --glow-prompt: 0 0 4px #adff2f;
+  color-scheme: dark;
+}
+
+[data-theme="synthwave"], [data-swatch="synthwave"] {
+  --bg: #0d1117;
+  --bg-2: #0d1117;
+  --text: #c9d1d9;
+  --hl: #ffffff;
+  --prompt: #8be9fd;
+  --out: #ff79c6;
+  --accent: #8be9fd;
+  --link: #61afef;
+  --dir: #ff79c6;
+  --error: #ff6e6e;
+  --caret: #c9d1d9;
+  --sel-bg: #8be9fd;
+  --sel-fg: #0d1117;
+  --art-a: #ff79c6;
+  --art-b: #8be9fd;
+  --art-dir: 90deg;
+  --glow-cmd: 0 0 3px #8be9fd;
+  --glow-dir: 0 0 3px #ff79c6;
+  --glow-out: 0 0 3px #ff79c6;
+  --glow-prompt: 0 0 3px #ff79c6;
+  --glow-art: 0 0 8px #8be9fd;
+  color-scheme: dark;
+}
+
+[data-theme="bw"], [data-swatch="bw"] {
+  --bg: #181c24;
+  --bg-2: #181c24;
+  --text: #e0e7ef;
+  --hl: #ffffff;
+  --prompt: #a6e3a1;
+  --out: #f6c177;
+  --accent: #7dcfff;
+  --link: #f6c177;
+  --dir: #a6e3a1;
+  --error: #f38ba8;
+  --caret: #e0e7ef;
+  --sel-bg: #a6e3a1;
+  --sel-fg: #181c24;
+  --art-a: #e0e7ef;
+  --art-b: #e0e7ef;
+  --glow-cmd: 0 0 5px #7dcfff;
+  --glow-dir: 0 0 5px #a6e3a1;
+  color-scheme: dark;
+}
+
+[data-theme="academia"], [data-swatch="academia"] {
+  --bg: #121212;
+  --bg-2: #121212;
+  --text: #e0e0e0;
+  --hl: #ffffff;
+  --prompt: #f9a825;
+  --out: #f9a825;
+  --accent: #81c784;
+  --link: #81c784;
+  --dir: #b0bec5;
+  --error: #f38ba8;
+  --caret: #e0e0e0;
+  --sel-bg: #81c784;
+  --sel-fg: #121212;
+  --art-a: #f9a825;
+  --art-b: #81c784;
+  --glow-cmd: 0 0 4px #81c78455;
+  --glow-dir: 0 0 5px #b0bec5;
+  --glow-art: 0 2px 12px #26323888;
+  color-scheme: dark;
+}
+
+/* The light theme: ivory paper, burgundy ink, olive commands. */
+[data-theme="paper"], [data-swatch="paper"] {
+  --bg: #fbf8f1;
+  --bg-2: #f3eee3;
+  --text: #2b2723;
+  --hl: #000000;
+  --prompt: #6b0f1a;
+  --out: #6b0f1a;
+  --accent: #4a6324;
+  --link: #8a3b12;
+  --dir: #4a6324;
+  --error: #a1271b;
+  --caret: #2b2723;
+  --sel-bg: #6b0f1a;
+  --sel-fg: #fbf8f1;
+  --art-a: #6b0f1a;
+  --art-b: #4a6324;
+  --shadow-ink: rgb(60 40 20 / 0.16);
+  color-scheme: light;
+}
+
+/* --glow-*: the text shadows of the first version, per theme (none on Paper). */
+
+/* Derived tokens, worked out per theme on the element that names it. */
+[data-theme], [data-swatch] {
+  --muted: color-mix(in oklab, var(--text) 68%, var(--bg-2));
+  --rule: color-mix(in oklab, var(--text) 16%, transparent);
+  --surface: color-mix(in oklab, var(--bg-2), var(--text) 7%);
+  --tint: color-mix(in oklab, var(--accent) 16%, transparent);
+}
+
+/* ------------------------------------------------------------ base */
+
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --fs: 14px;
+  --lh: 1.55;
+  --pad-x: 24px;
+  --dot: 34px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* The page still scrolls; it just shows no scrollbar. */
+html {
+  background: var(--bg);
+  overflow-x: clip;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-mono);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  font-variant-ligatures: none;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%) fixed;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--sel-bg);
+  color: var(--sel-fg);
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--link) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: background-color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+}
+
+a:hover {
+  background: color-mix(in oklab, var(--link) 18%, transparent);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------ theme dot */
+
+/* The theme picker: one dot in the corner, showing the current theme. */
+.theme-dot {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: calc(env(safe-area-inset-right) + 10px);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.theme-dot .swatch {
+  width: 16px;
+  height: 16px;
+  transition: transform 200ms var(--ease);
+}
+
+.theme-dot:hover .swatch,
+.theme-dot[aria-expanded="true"] .swatch {
+  transform: scale(1.18);
+}
+
+.theme-dot:active .swatch {
+  transform: scale(0.94);
+}
+
+.theme-dot:focus-visible {
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+.swatch {
+  flex: none;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--prompt) 0 32%, var(--bg) 34%);
+  border: 1.5px solid var(--accent);
+  vertical-align: -2px;
+}
+
+.theme-menu {
+  position: fixed;
+  inset: auto;
+  top: calc(env(safe-area-inset-top) + 10px + var(--dot) + 4px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  margin: 0;
+  min-width: 190px;
+  padding: 6px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 14px 36px var(--shadow-ink, rgb(0 0 0 / 0.45));
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease), display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.theme-menu:popover-open {
+  display: grid;
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .theme-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.theme-menu:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.theme-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-item:hover,
+.theme-item:focus-visible {
+  background: var(--tint);
+  outline: none;
+}
+
+.theme-item[aria-checked="true"]::after {
+  content: "";
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------ terminal */
+
+.terminal {
+  padding: 18px var(--pad-x) 28px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.log {
+  container-type: inline-size;
+}
+
+.line {
+  max-width: 110ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line.blank {
+  height: 0.9em;
+}
+
+.muted { color: var(--muted); }
+.out { color: var(--out); text-shadow: var(--glow-out, none); }
+.error { color: var(--error); }
+.key { color: var(--out); }
+.dir { color: var(--dir); text-shadow: var(--glow-dir, none); }
+.file { color: var(--text); }
+
+.echo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+
+.echo .typed {
+  color: var(--hl);
+}
+
+.ps1-text {
+  color: var(--prompt);
+  font-weight: 600;
+  text-shadow: var(--glow-prompt, none);
+}
+.ps-ask { color: var(--text); }
+
+/* A command the reader can click to run. */
+.cmd {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  color: var(--accent);
+  text-shadow: var(--glow-cmd, none);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.cmd:hover {
+  text-decoration-color: currentColor;
+  background: var(--tint);
+}
+
+.cmd:active {
+  transform: translateY(1px);
+}
+
+/* Each line types itself out left to right, one after another, as in the
+   first version. Layout is final before it shows; a key press finishes it. */
+.in {
+  animation: type 500ms steps(30, end) var(--d, 0ms) backwards;
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(-1em 100% -1em -1em);
+  }
+  to {
+    clip-path: inset(-1em -1em -1em -1em);
+  }
+}
+
+/* Columns: help, socials, projects, history, themes. */
+.rows {
+  display: grid;
+  column-gap: 2.5ch;
+  row-gap: 1px;
+  max-width: 110ch;
+}
+
+.rows.c2 { grid-template-columns: max-content minmax(0, 1fr); }
+.rows.c3 { grid-template-columns: max-content max-content minmax(0, 1fr); }
+
+.cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rows.help .cell:nth-child(3n + 1):not(:empty) {
+  padding-top: 0.6em;
+}
+
+.rows.help .cell:nth-child(3n + 1):not(:empty) + .cell,
+.rows.help .cell:nth-child(3n + 1):not(:empty) + .cell + .cell {
+  padding-top: 0.6em;
+}
+
+.rows.help .cell:nth-child(-n + 3) {
+  padding-top: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 3ch;
+  max-width: 110ch;
+}
+
+/* ASCII art scales to fit the width, and scrolls sideways only when that
+   would make it smaller than 4.5px. A column is 0.6em in JetBrains Mono.
+   main.js sets --art-fs so a column is a whole number of device pixels,
+   and for block art --art-ls/--art-sx, which overlap columns by a pixel and
+   scale back, so no seams show between blocks. The calc() is the fallback. */
+.art,
+.plain {
+  margin: 0.35em 0 0.6em;
+  font: inherit;
+  white-space: pre;
+}
+
+.art {
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+  font-size: var(--art-fs, clamp(4.5px, calc(100cqi / (var(--cols, 80) * 0.602)), var(--fs)));
+  line-height: 1.2;
+  letter-spacing: var(--art-ls, 0);
+  transform: scaleX(var(--art-sx, 1));
+  transform-origin: left top;
+  color: var(--art-a);
+  background: linear-gradient(var(--art-dir, 180deg), var(--art-a), var(--art-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: var(--glow-art, none);
+  scrollbar-width: none;
+}
+
+.art::-webkit-scrollbar,
+.plain::-webkit-scrollbar {
+  display: none;
+}
+
+.art .hl {
+  font-weight: inherit;
+  -webkit-text-fill-color: var(--hl);
+}
+
+.art.banner {
+  margin-top: 0.4em;
+  margin-bottom: 1.2em;
+}
+
+/* The copyright, rules and system lines inside the banner stay plain text. */
+.art.banner .hl {
+  -webkit-text-fill-color: var(--text);
+}
+
+.plain {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  line-height: 1.45;
+}
+
+/* neofetch: the details sit in the logo's empty corner, on its own rows
+   (same size and line height), and drop below it when the logo is small. */
+.fetch {
+  position: relative;
+  margin: 0.6em 0 0.8em;
+}
+
+.fetch .logo {
+  margin: 0;
+}
+
+.fetch-info {
+  position: absolute;
+  top: calc(var(--row) * 1.2 * var(--fetch-fs, 1em));
+  left: calc(var(--col) * 0.6 * var(--fetch-fs, 1em));
+  font-size: var(--fetch-fs, 1em);
+  line-height: 1.2;
+}
+
+.fetch-info .line {
+  white-space: pre;
+}
+
+.fetch.stacked .fetch-info {
+  position: static;
+  margin-top: 0.8em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.fetch.stacked .fetch-info .line {
+  white-space: pre-wrap;
+}
+
+.swatches {
+  display: inline-flex;
+  margin-top: 0.5em;
+}
+
+.swatches i {
+  width: 2.6ch;
+  height: 1.1em;
+  background: var(--c);
+}
+
+.swatches [data-c="text"] { --c: var(--text); }
+.swatches [data-c="prompt"] { --c: var(--prompt); }
+.swatches [data-c="out"] { --c: var(--out); }
+.swatches [data-c="accent"] { --c: var(--accent); }
+.swatches [data-c="link"] { --c: var(--link); }
+.swatches [data-c="dir"] { --c: var(--dir); }
+.swatches [data-c="error"] { --c: var(--error); }
+.swatches [data-c="muted"] { --c: var(--muted); }
+
+/* ------------------------------------------------------------ prompt */
+
+.prompt {
+  display: flex;
+  align-items: baseline;
+  margin-top: 6px;
+  transition: opacity 120ms var(--ease);
+}
+
+.prompt.is-busy,
+.prompt.is-revealing {
+  opacity: 0;
+}
+
+.ps1 {
+  flex: none;
+  white-space: pre;
+}
+
+.field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mirror {
+  white-space: pre;
+  color: var(--hl);
+  pointer-events: none;
+}
+
+.m-ghost {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.m-caret {
+  color: var(--bg);
+  background: var(--caret);
+  border-radius: 1px;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.prompt.is-typing .m-caret {
+  animation: none;
+}
+
+.prompt:not(.is-focused) .m-caret {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--caret);
+  animation: none;
+}
+
+.prompt.has-selection .m-caret {
+  color: inherit;
+  background: transparent;
+}
+
+@keyframes blink {
+  50% {
+    background: transparent;
+    color: inherit;
+  }
+}
+
+.cmd-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  line-height: inherit;
+  color: transparent;
+  caret-color: transparent;
+  background: transparent;
+  border: 0;
+  outline: none;
+  -webkit-text-fill-color: transparent;
+}
+
+.cmd-input::selection {
+  background: color-mix(in oklab, var(--sel-bg) 45%, transparent);
+  color: transparent;
+}
+
+/* After `exit`: the log dims and the prompt goes away until a key or tap. */
+.terminal.is-closed .prompt,
+.terminal.is-closed .quick {
+  display: none;
+}
+
+.terminal.is-closed .log {
+  opacity: 0.6;
+  transition: opacity 400ms var(--ease);
+}
+
+/* Quick commands, for touch screens without a keyboard to hand. */
+.quick {
+  display: none;
+}
+
+/* ------------------------------------------------------------ Matrix */
+
+[data-theme="matrix"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(0 255 0 / 0.035) 0 1px, transparent 1px 3px);
+}
+
+/* ------------------------------------------------------------ page load */
+
+/* The banner types in once the font is ready; the dot fades in beside it. */
+.theme-dot {
+  transition: opacity 520ms var(--ease);
+}
+
+body:not(.is-ready) .theme-dot {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------ sizes */
+
+@media (max-width: 640px) {
+  :root {
+    --fs: 13px;
+    --pad-x: 14px;
+  }
+
+  .ps-lead {
+    display: none;
+  }
+
+  .rows.help {
+    column-gap: 1.5ch;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  :root {
+    --dot: 44px;
+  }
+
+  .theme-item {
+    min-height: 44px;
+  }
+
+  /* 16px keeps iOS from zooming into the prompt on focus. */
+  .prompt {
+    font-size: 16px;
+  }
+
+  .quick {
+    display: flex;
+    gap: 8px;
+    margin: 14px calc(var(--pad-x) * -1) 0;
+    padding: 0 var(--pad-x) 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quick::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    font: inherit;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+
+  .quick button:active {
+    background: var(--tint);
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+@media print {
+  .theme-dot, .prompt, .quick { display: none; }
+  body { background: none; }
+}

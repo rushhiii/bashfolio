@@ -1,0 +1,17 @@
+{
+  "name": "bashfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A terminal-style portfolio. Static HTML, CSS and vanilla JS modules; no build step.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node scripts/check-syntax.mjs && node --test \"tests/*.test.mjs\"",
+    "shots": "node scripts/shots.mjs",
+    "font": "python scripts/build-font.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

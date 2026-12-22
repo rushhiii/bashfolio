@@ -1,95 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="aurora">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>rushhiii | Terminal-Website</title>
-    <link rel="icon" href="https://app.netlify.com/favicon.ico" type="image/svg+xml" />
-    <!-- <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet"> -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/default.css"> -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/style.css"> -->
-    <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/aurora.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/set_theme.css">
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/aurora.css"> -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/espresso.css"> -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/green.css"> -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/pink.css"> -->
-    <!-- <link rel="stylesheet" type="text/css" media="screen" href="./assets/css/b&w.css"> -->
-    <style>
-        #liner::before {
-            /* color: #f9b17a; */
-            content: "🗲@Browsercom$~SYSTEM~$rushhiii:~➤ ";
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>rushhiii | Bashfolio</title>
+  <meta name="description" content="Rushi's portfolio as a terminal you can type into: projects, socials, ASCII art and a few secrets.">
+  <meta name="theme-color" content="#0b0c10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="rushhiii | Bashfolio">
+  <meta property="og:description" content="A portfolio you explore by typing commands.">
+  <meta property="og:image" content="https://rushi-bashfolio.netlify.app/assets/repo_banner_1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" id="favicon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-2.304.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/terminal.css?v=2.0">
+  <script src="./assets/js/boot.js?v=2.0"></script>
+  <script type="module" src="./assets/js/main.js?v=2.0"></script>
 </head>
 
 <body>
-    <!-- <div class="body-wrap"> -->
-    <div id="terminal">
-        <a id="before"></a>
-    </div>
-    <div id="command" onclick="document.getElementById('texter').focus();">
-        <textarea type="text" id="texter" onkeyup="typeIt(this, event)"
-            onkeydown="typeIt(this, event); moveIt(this.value.length, event)" onkeypress="typeIt(this, event);"
-            autofocus></textarea>
-        <div id="liner">
-            <span id="typer"></span><b class="cursor" id="cursor" style="left: 0px"></b>
-        </div>
-    </div>
-    <!-- </div> -->
+  <button id="theme-button" class="theme-dot" type="button" popovertarget="theme-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Aurora" title="Theme: Aurora">
+    <span class="swatch" data-swatch="aurora" aria-hidden="true"></span>
+  </button>
+  <div id="theme-menu" class="theme-menu" popover role="menu" aria-label="Themes"></div>
 
-    <!-- Theme Switcher -->
-    <div id="theme-switcher">
-        <div class="theme-box" data-theme="aurora.css" style="background:#232946" title="Aurora"><span>Aurora</span></div>
-        <div class="theme-box" data-theme="espresso.css" style="background:#1e1e1e" title="Espresso"><span>Espresso</span></div>
-        <div class="theme-box" data-theme="green.css" style="background:#003300" title="Matrix"><span>Matrix</span></div>
-        <div class="theme-box" data-theme="pink.css" style="background:#ff79c6" title="Synthwave"><span>Synthwave</span></div>
-        <div class="theme-box" data-theme="b&w.css" style="background:#181c24" title="B&W"><span>B&amp;W</span></div>
-        <div class="theme-box" data-theme="academia.css" style="background:#121212" title="Academia"><span>Academia</span></div>
-        <div class="theme-box" data-theme="default.css" style="background:#1c213f" title="Default"><span>Default</span></div>
+  <main id="terminal" class="terminal">
+    <h1 class="sr-only">Rushi's Bashfolio, a portfolio you explore by typing commands</h1>
+    <div id="log" class="log" role="log" aria-live="polite" aria-label="Terminal output"></div>
+
+    <div id="prompt" class="prompt is-revealing">
+      <span id="ps1" class="ps1" aria-hidden="true"></span>
+      <div class="field">
+        <div class="mirror" aria-hidden="true"><span class="m-before"></span><span class="m-caret"></span><span class="m-after"></span><span class="m-ghost"></span></div>
+        <input id="cmd" class="cmd-input" type="text" aria-label="Type a command, then press Enter"
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </div>
     </div>
 
-    <script src="./assets/js/caret.js"></script>
-    <script src="./assets/js/command.js"></script>
-    <script src="./assets/js/main.js"></script>
-    <script>
-  // Theme Switcher Logic
-  const themeBoxes = document.querySelectorAll('#theme-switcher .theme-box');
-  const themeLink = document.querySelector('link[rel=stylesheet][href^="./assets/css/"]');
+    <nav id="quick" class="quick" aria-label="Quick commands">
+      <button type="button" data-run="help">help</button>
+      <button type="button" data-run="whois">whois</button>
+      <button type="button" data-run="projects">projects</button>
+      <button type="button" data-run="socials">socials</button>
+      <button type="button" data-run="email">email</button>
+      <button type="button" data-run="theme">theme</button>
+      <button type="button" data-run="art">art</button>
+      <button type="button" data-run="clear">clear</button>
+    </nav>
 
-  function setActiveThemeBox(theme) {
-    themeBoxes.forEach(box => {
-      if (box.getAttribute('data-theme') === theme) {
-        box.classList.add('active');
-      } else {
-        box.classList.remove('active');
-      }
-    });
-  }
-
-  themeBoxes.forEach(box => {
-    box.addEventListener('click', () => {
-      const theme = box.getAttribute('data-theme');
-      if (themeLink) {
-        themeLink.setAttribute('href', './assets/css/' + theme);
-        localStorage.setItem('selectedTheme', theme);
-        setActiveThemeBox(theme);
-      }
-    });
-  });
-
-  // On load, restore theme if saved
-  const savedTheme = localStorage.getItem('selectedTheme');
-  if (savedTheme && themeLink) {
-    themeLink.setAttribute('href', './assets/css/' + savedTheme);
-    setActiveThemeBox(savedTheme);
-  } else {
-    // Default: set active to current loaded theme
-    const currentTheme = themeLink.getAttribute('href').replace('./assets/css/', '');
-    setActiveThemeBox(currentTheme);
-  }
-</script>
+    <noscript>
+      <p class="line">This terminal needs JavaScript to run. You can still find me on
+        <a href="https://github.com/rushhiii/">GitHub</a>.</p>
+    </noscript>
+  </main>
 </body>
 
 </html>
