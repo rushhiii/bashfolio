@@ -222,7 +222,7 @@ The [Tutorial](./Tutorial/) folder explains how version 1 was built. The ideas s
 
 ## Contributing
 
-Issues and pull requests are welcome: new themes, art, commands or fixes. Please run `npm run check` and `npm run shots` before opening a pull request. The issue templates cover bug reports and feature requests.
+Issues and pull requests are welcome: new themes, art, commands or fixes. Please run `npm run check` and `npm run shots` before opening a pull request; [CONTRIBUTING.md](./.github/CONTRIBUTING.md) has the details. The issue templates cover bug reports and feature requests.
 
 ## License
 
