@@ -234,4 +234,4 @@ Issues and pull requests are welcome: new themes, art, commands or fixes. Please
 - GitHub: [@rushhiii](https://github.com/rushhiii)
 - LinkedIn: [in/rushhiii](https://www.linkedin.com/in/rushhiii/)
 - Instagram: [@the.tirth12](https://www.instagram.com/the.tirth12)
-- My other portfolio: [rushhiii/portfolio](https://github.com/rushhiii/portfolio)
+- My other portfolio: [rushhiii.vercel.app](https://rushhiii.vercel.app)
