@@ -254,13 +254,10 @@ const io = {
     wrap.append(pre, list);
     queue(wrap);
   },
-  open(url, { sameTab = false } = {}) {
-    if (sameTab) {
-      window.location.href = url;
-      return;
-    }
-    const tab = window.open(url, "_blank", "noopener");
-    if (tab === null && !/^mailto:/.test(url)) {
+  open(url) {
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    else {
       io.print(h`Your browser kept the new tab from opening. <a href="${url}" target="_blank" rel="noopener noreferrer">Open it here</a>.`);
     }
   },

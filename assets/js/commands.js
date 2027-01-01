@@ -25,6 +25,8 @@ const usage = (io, text) => io.print(withCommands(text), "muted");
 const fail = (io, text) => io.error(withCommands(text));
 
 /** Profiles with a link; one with an empty url stays hidden until it gets one. */
+// A new email to me, in Gmail.
+const compose = `https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}`;
 const linked = () => PROFILE.socials.filter((s) => s.url);
 const social = (id) => linked().find((s) => s.id === id || s.aliases?.includes(id));
 const project = (id) => PROFILE.projects.find((p) => p.id === id || `${p.id}.md` === id);
@@ -113,7 +115,7 @@ function cat(io, sh, path) {
     case "contact":
       io.blank();
       io.rows([
-        [h`<span class="key">Email</span>`, link(`mailto:${PROFILE.email}`, PROFILE.email)],
+        [h`<span class="key">Email</span>`, link(compose, PROFILE.email)],
         ...linked().map((s) => [h`<span class="key">${s.label}</span>`, link(s.url, s.handle)]),
       ]);
       return io.blank();
@@ -369,15 +371,15 @@ export const COMMANDS = [
     run: async ({ io, args }) => {
       const action = args[0];
       if (action === "open") {
-        io.print("Opening your mail app…", "muted");
-        return io.open(`mailto:${PROFILE.email}`, { sameTab: true });
+        io.print("Opening a new email in Gmail…", "muted");
+        return io.open(compose);
       }
       if (action === "copy") {
         const ok = await io.copy(PROFILE.email);
         return ok ? io.print("Copied the address.", "out") : fail(io, "Couldn't reach the clipboard here. Select the address and copy it instead.");
       }
       io.blank();
-      io.print(link(`mailto:${PROFILE.email}`, PROFILE.email));
+      io.print(link(compose, PROFILE.email));
       io.print(h`${cmd("email open", "Write an email")}   ${cmd("email copy", "Copy the address")}`);
       io.blank();
     },
