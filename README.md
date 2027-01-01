@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/build_step-none-2a2e45?style=for-the-badge&amp;labelColor=1e2030" alt="No build step">
   <br>
   <img src="https://img.shields.io/badge/tests-node%3Atest_%2B_Playwright-2a2e45?style=for-the-badge&amp;labelColor=1e2030&amp;logo=nodedotjs&amp;logoColor=5fa04e" alt="Tests with node:test and Playwright">
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/rushhiii/bashfolio?style=for-the-badge&amp;labelColor=1e2030&amp;logo=opensourceinitiative&amp;logoColor=3da639&amp;color=2a2e45" alt="MIT license"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-all%20rights%20reserved-2a2e45?style=for-the-badge&amp;labelColor=1e2030" alt="All rights reserved"></a>
   <a href="https://github.com/rushhiii/bashfolio/commits/main"><img src="https://img.shields.io/github/last-commit/rushhiii/bashfolio?style=for-the-badge&amp;labelColor=1e2030&amp;logo=git&amp;logoColor=f05032&amp;color=2a2e45" alt="Last commit"></a>
   <a href="https://github.com/rushhiii/bashfolio/stargazers"><img src="https://img.shields.io/github/stars/rushhiii/bashfolio?style=for-the-badge&amp;labelColor=1e2030&amp;logo=github&amp;logoColor=white&amp;color=2a2e45" alt="GitHub stars"></a>
 </p>
@@ -226,7 +226,7 @@ Issues and pull requests are welcome: new themes, art, commands or fixes. Please
 
 ## License
 
-[MIT](./LICENSE). The JetBrains Mono font is under the [SIL Open Font License](./assets/fonts/OFL.txt).
+[All rights reserved](./LICENSE): look around and learn from it, but please do not publish it as your own. The JetBrains Mono font is under the [SIL Open Font License](./assets/fonts/OFL.txt).
 
 ## Contact
 

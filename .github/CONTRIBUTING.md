@@ -33,4 +33,4 @@ npm run shots      # browser checks in Chromium and WebKit
 - Add a unit test for a new command.
 - Leave the personal details in `assets/js/profile.js` as they are.
 
-Contributions are released under the repository's [MIT licence](../LICENSE).
+The repository is [all rights reserved](../LICENSE). By opening a pull request you agree that your change may be used and published as part of it.
